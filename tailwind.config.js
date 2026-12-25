@@ -5,6 +5,8 @@ module.exports = {
     "./home.html",
     "./about.html",
     "./contact.html",
+    "./paws-envy.html",
+    "./components/**/*.html",
     "./JS/**/*.js",
   ],
   theme: {

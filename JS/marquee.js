@@ -149,21 +149,54 @@ function initHeroParallax() {
 function initActiveLinks() {
     const navLinks = document.querySelectorAll('nav a');
     if (navLinks.length === 0) return;
-    
-    let urlHandler = () => {
-        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-        
+
+    const currentPage = window.location.pathname.split('/').pop() || 'home.html';
+    const sectionLinks = Array.from(navLinks).filter(link => link.hash && link.pathname.endsWith(currentPage));
+    const sections = sectionLinks.map(link => document.querySelector(link.hash)).filter(Boolean);
+
+    const setPageActive = () => {
         navLinks.forEach(link => {
-            const href = link.getAttribute('href');
-            if (href === currentPage || (href === 'home.html' && currentPage === '')) {
-                link.classList.add('active');
-            } else {
-                link.classList.remove('active');
-            }
+            const linkPage = link.pathname.split('/').pop() || 'home.html';
+            const isWorkPage = currentPage === 'paws-envy.html' && linkPage === 'home.html';
+            link.classList.toggle('active', (linkPage === currentPage || isWorkPage) && !link.hash);
         });
     };
-    
-    urlHandler();
+    setPageActive();
+
+    if (sections.length === 0) return;
+    const updateSection = () => {
+        const current = sections.reduce((active, section) => {
+            return section.getBoundingClientRect().top <= 180 ? section : active;
+        }, sections[0]);
+        navLinks.forEach(link => link.classList.toggle('active', link.hash === `#${current.id}`));
+    };
+    window.addEventListener('scroll', updateSection, { passive: true });
+    updateSection();
+}
+
+function initPortfolioTerminal() {
+    const element = document.getElementById('terminal-code');
+    if (!element) return;
+    const codeSnippet = `const developer = {
+  name: "Fasih Ud Din",
+  stack: ["React", "Node.js", "Python", "Flask"],
+  ai: ["TensorFlow", "OpenCV"],
+  status: "Ready to Build"
+};`;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        element.textContent = codeSnippet;
+        return;
+    }
+    let index = 0;
+    const type = () => {
+        element.innerHTML = codeSnippet.substring(0, index)
+            .replace(/(const|let|status|name|stack|ai)/g, '<span class="accent">$1</span>') + '<span class="cursor">|</span>';
+        if (index < codeSnippet.length) {
+            index += 1;
+            window.setTimeout(type, 24);
+        }
+    };
+    type();
 }
 
 /**
@@ -237,6 +270,7 @@ function initKineticTypography() {
     initHeroParallax();
     initActiveLinks();
     initMobileInteractions();
+    initPortfolioTerminal();
 }
 
 // Initialize when DOM is ready
