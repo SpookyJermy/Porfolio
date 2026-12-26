@@ -231,7 +231,30 @@
     copyright.textContent = `© ${years} ${config.copyright.owner}`;
   }
 
+  const BORDER_TRAIL_SELECTOR = [
+    ".terminal",
+    ".project-card",
+    ".accent-panel",
+    ".case-visual",
+    ".case-details",
+    ".feature-item",
+    ".role-item",
+    ".architecture-item",
+    ".contact-visual"
+  ].join(", ");
+
+  function initBorderTrails() {
+    document.querySelectorAll(BORDER_TRAIL_SELECTOR).forEach((box) => {
+      if (box.querySelector(":scope > .border-trail")) return;
+      const trail = document.createElement("span");
+      trail.className = "border-trail";
+      trail.setAttribute("aria-hidden", "true");
+      box.appendChild(trail);
+    });
+  }
+
   async function initialize() {
+    initBorderTrails();
     const headerPlaceholder = document.querySelector('[data-component="header"]');
     const footerPlaceholder = document.querySelector('[data-component="footer"]');
     if (!headerPlaceholder || !footerPlaceholder) {
