@@ -2,7 +2,7 @@
 
 module.exports = {
   content: [
-    "./home.html",
+    "./index.html",
     "./about.html",
     "./contact.html",
     "./paws-envy.html",

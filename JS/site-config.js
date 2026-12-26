@@ -2,9 +2,9 @@ window.siteConfig = {
   website: {
     name: "Fasih Ud Din",
     logo: "Fasih / 01",
-    logoUrl: "home.html",
+    logoUrl: "index.html",
     pageLogos: {
-      "home.html": "Fasih / 01",
+      "index.html": "Fasih / 01",
       "about.html": "Fasih / 02",
       "contact.html": "Fasih / 03",
       "paws-envy.html": "Fasih / Case 01"
@@ -12,14 +12,14 @@ window.siteConfig = {
     description: "Full stack developer and AI specialist building thoughtful digital products from Lahore, Pakistan."
   },
   navigation: [
-    { title: "Work", url: "home.html#work", activePages: ["home.html", "paws-envy.html"] },
+    { title: "Work", url: "index.html#work", activePages: ["index.html", "paws-envy.html"] },
     { title: "About", url: "about.html", activePages: ["about.html"] },
     { title: "Contact", url: "contact.html", activePages: ["contact.html"] }
   ],
   sitemap: [
     {
       title: "Work",
-      url: "home.html",
+      url: "index.html",
       children: [
         { title: "Paws Envy", url: "paws-envy.html" }
       ]

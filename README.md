@@ -6,7 +6,7 @@ A responsive static portfolio built with HTML, CSS, and vanilla JavaScript.
 
 The shared header and footer are loaded with `fetch()`, so serve this directory
 over HTTP rather than opening the pages as `file://` URLs. For example, use the
-VS Code Live Server extension and open `home.html`.
+VS Code Live Server extension and open `index.html`.
 
 Build the Tailwind output when changing the CSS build inputs:
 
@@ -39,7 +39,7 @@ from the loader's location and continue to work under a deployment subdirectory.
 
 ```text
 .
-├── home.html
+├── index.html
 ├── about.html
 ├── contact.html
 ├── paws-envy.html

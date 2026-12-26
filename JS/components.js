@@ -22,7 +22,7 @@
   }
 
   function currentPage() {
-    return window.location.pathname.split("/").pop() || "home.html";
+    return window.location.pathname.split("/").pop() || "index.html";
   }
 
   async function loadComponent(name, placeholder) {

@@ -150,14 +150,14 @@ function initActiveLinks() {
     const navLinks = document.querySelectorAll('nav a');
     if (navLinks.length === 0) return;
 
-    const currentPage = window.location.pathname.split('/').pop() || 'home.html';
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
     const sectionLinks = Array.from(navLinks).filter(link => link.hash && link.pathname.endsWith(currentPage));
     const sections = sectionLinks.map(link => document.querySelector(link.hash)).filter(Boolean);
 
     const setPageActive = () => {
         navLinks.forEach(link => {
-            const linkPage = link.pathname.split('/').pop() || 'home.html';
-            const isWorkPage = currentPage === 'paws-envy.html' && linkPage === 'home.html';
+            const linkPage = link.pathname.split('/').pop() || 'index.html';
+            const isWorkPage = currentPage === 'paws-envy.html' && linkPage === 'index.html';
             link.classList.toggle('active', (linkPage === currentPage || isWorkPage) && !link.hash);
         });
     };

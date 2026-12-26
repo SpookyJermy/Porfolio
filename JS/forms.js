@@ -240,7 +240,7 @@ function initActiveLinks() {
 
     navLinks.forEach(link => {
         const href = link.getAttribute('href');
-        if (href === currentPage || (href === 'home.html' && currentPage === '')) {
+        if (href === currentPage || (href === 'index.html' && currentPage === '')) {
             link.classList.add('active');
         } else {
             link.classList.remove('active');
