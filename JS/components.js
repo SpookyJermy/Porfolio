@@ -93,6 +93,64 @@
     });
   }
 
+  function getStoredTheme() {
+    try {
+      const value = localStorage.getItem("color-scheme");
+      return value === "light" || value === "dark" ? value : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function applyColorScheme(override, systemMedia) {
+    const metaValue = override === "light" || override === "dark" ? override : "light dark";
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta) meta.content = metaValue;
+    const isDark = metaValue === "dark" || (metaValue === "light dark" && systemMedia.matches);
+    document.documentElement.classList.toggle("dark", isDark);
+    return isDark;
+  }
+
+  function initThemeToggle() {
+    const toggle = document.querySelector("[data-theme-toggle]");
+    if (!toggle) return;
+
+    const systemMedia = window.matchMedia("(prefers-color-scheme: dark)");
+    const syncState = () => {
+      applyColorScheme(getStoredTheme(), systemMedia);
+    };
+
+    syncState();
+
+    toggle.addEventListener("click", () => {
+      const stored = getStoredTheme();
+      const systemScheme = systemMedia.matches ? "dark" : "light";
+      const currentScheme = stored || systemScheme;
+      const targetScheme = currentScheme === "dark" ? "light" : "dark";
+      const nextOverride = targetScheme === systemScheme ? null : targetScheme;
+
+      try {
+        if (nextOverride) {
+          localStorage.setItem("color-scheme", nextOverride);
+        } else {
+          localStorage.removeItem("color-scheme");
+        }
+      } catch {
+        // Ignore storage errors (e.g. restricted browsing mode) and still apply in-memory.
+      }
+
+      applyColorScheme(nextOverride, systemMedia);
+    });
+
+    systemMedia.addEventListener("change", () => {
+      if (!getStoredTheme()) syncState();
+    });
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === "color-scheme" || event.key === null) syncState();
+    });
+  }
+
   function closeMenu(button, navigation) {
     button.setAttribute("aria-expanded", "false");
     button.setAttribute("aria-label", "Open navigation menu");
@@ -190,6 +248,7 @@
     } else {
       setLogoAndDescription();
       renderNavigation();
+      initThemeToggle();
     }
 
     if (footerResult.status === "rejected") {

@@ -3,6 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem("color-scheme"); } catch (e) {}
+      var value = stored === "light" || stored === "dark" ? stored : "light dark";
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.content = value;
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.classList.toggle("dark", value === "dark" || (value === "light dark" && prefersDark));
+    })();
+  </script>
   <meta name="description" content="Fasih Ud Din is a full stack developer and AI specialist building useful, intelligent products.">
   <title>Fasih Ud Din | Full Stack Developer & AI Specialist</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
